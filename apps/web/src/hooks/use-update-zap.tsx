@@ -13,9 +13,12 @@ export const useUpdateZap = () => {
       const result = await api.put(`/zap/${data.id}`, data);
       if (result.status === 200) {
         setSuccess(true);
+        return true;
       }
     } catch (error) {
       console.error(error);
+      setSuccess(false);
+      return false;
     } finally {
       setLoading(false);
     }

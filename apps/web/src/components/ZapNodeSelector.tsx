@@ -91,7 +91,7 @@ export const ZapNodeSelector: React.FC<ZapNodeSelectorProps> = ({ onSelect, inde
 function ItemBar({ item, onClick }: { onClick: () => void; item: ActionType | TriggerType }) {
   return (
     <li onClick={onClick} className="flex gap-2 my-1" key={item.id}>
-      <img src={item.image} width={32} height={32} alt="image" />
+      <img src={item.image} alt={item.name} width={32} height={32} />
       <span>{item.name}</span>
     </li>
   );

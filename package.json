@@ -16,7 +16,12 @@
     "format:check": "turbo format:check",
     "db:migrate": "bun run --filter @repo/db db:migrate",
     "db:generate": "bun run --filter @repo/db db:generate",
-    "prepare": "husky"
+    "prepare": "husky",
+    "lint-staged": "lint-staged"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,tsx,json,css,md}": "prettier --write",
+    "*.{js,mjs,cjs,ts,tsx}": "eslint --fix"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -25,6 +30,7 @@
     "eslint-config-prettier": "^10.1.8",
     "globals": "^16.5.0",
     "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.8.4",
     "turbo": "^2.5.8",
     "typescript-eslint": "^8.46.2"
