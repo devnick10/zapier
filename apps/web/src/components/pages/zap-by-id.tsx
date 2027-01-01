@@ -153,11 +153,8 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
     setSelectedNodeIndex(null);
   };
 
-  if (!zap) {
-    return <div className="h-screen flex items-center justify-center">Zap not found</div>;
-  }
-
   const saveZap = async () => {
+    if (!zap) return;
     const triggerNode = nodes[0];
 
     if (!triggerNode?.data?.availableTriggerId) {
@@ -179,7 +176,8 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
         })),
     };
     try {
-      await updateZap(payload);
+      const ok = await updateZap(payload);
+      if (!ok) return toast.error("Failed to update zap");
       toast.success("Zap updated successfully");
       router.push("/dashboard");
     } catch {
@@ -189,6 +187,10 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
 
   if (loading) {
     return <PageLoader />;
+  }
+
+  if (!zap) {
+    return <div className="h-screen flex items-center justify-center">Zap not found</div>;
   }
 
   return (

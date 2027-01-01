@@ -16,25 +16,20 @@ export const PublishButton: React.FC<PublishBUttonProps> = ({
 }) => {
   const { loading, publish, success } = usePublishZap();
   const router = useRouter();
-  useEffect(() => {
-    if (success === false) {
-      toast.error("Failed to publish zap retry!");
-    }
-  }, [success]);
+
+  const handlePublish = async () => {
+    const ok = await publish({ triggerId, triggerMetadata, actions });
+    if (ok) router.push("/dashboard");
+    else toast.error("Failed to publish zap");
+  };
+
   return (
     <div className="absolute top-10 right-10 z-30 ">
       <Button
         className="flex gap-1 items-center font-medium "
         disabled={loading}
         variant={"purple"}
-        onClick={async () => {
-          await publish({
-            triggerId,
-            triggerMetadata,
-            actions,
-          });
-          router.push("/dashboard");
-        }}
+        onClick={handlePublish}
       >
         Publish {loading && <Spinner className="size-5" />}
       </Button>

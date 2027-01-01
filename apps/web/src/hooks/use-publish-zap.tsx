@@ -13,9 +13,12 @@ export const usePublishZap = () => {
       const result = await api.post("/zap", data);
       if (result.status === 201) {
         setSuccess(true);
+        return true;
       }
     } catch (error) {
       console.error(error);
+      setSuccess(false);
+      return false;
     } finally {
       setLoading(false);
     }
