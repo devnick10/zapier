@@ -14,10 +14,7 @@ export const useAvailableActionsAndTriggers = () => {
         setLoading(true);
         const actionsResponse = api.get("/action/available");
         const triggersResponse = api.get("/trigger/available");
-        const [actions, triggers] = await Promise.allSettled([
-          actionsResponse,
-          triggersResponse,
-        ]);
+        const [actions, triggers] = await Promise.allSettled([actionsResponse, triggersResponse]);
         if (actions.status === "fulfilled") {
           setAvailabelActions(actions.value.data.actions);
         }

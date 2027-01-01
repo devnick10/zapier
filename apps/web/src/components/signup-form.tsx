@@ -49,9 +49,7 @@ export const SignupForm: React.FC = () => {
   return (
     <div className="flex flex-col items-center gap-4 ">
       <div className="border border-neutral-200 dark:border-neutral-500 px-4 py-6 rounded-sm  w-full">
-        <h1 className="font-semibold text-xl text-center mb-6">
-          Create an account
-        </h1>
+        <h1 className="font-semibold text-xl text-center mb-6">Create an account</h1>
         <form className="flex flex-col gap-4 w-full " onSubmit={submit}>
           <Input
             value={user.name}
@@ -69,19 +67,12 @@ export const SignupForm: React.FC = () => {
           />
           <Input
             value={user.password}
-            onChange={(e) =>
-              setUser((p) => ({ ...p, password: e.target.value }))
-            }
+            onChange={(e) => setUser((p) => ({ ...p, password: e.target.value }))}
             type="password"
             required
             placeholder="Password"
           />
-          <Button
-            variant={"secondary"}
-            disabled={loading}
-            className="rounded-sm"
-            type="submit"
-          >
+          <Button variant={"secondary"} disabled={loading} className="rounded-sm" type="submit">
             Sign up {loading && <Spinner />}
           </Button>
           <p className="text-center">

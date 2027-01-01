@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  addEdge,
-  Connection,
-  useEdgesState,
-  useNodesState,
-} from "@xyflow/react";
+import { addEdge, Connection, useEdgesState, useNodesState } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 
 import { useCallback, useEffect, useState } from "react";
@@ -34,9 +29,7 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
-  const [selectedNodeIndex, setSelectedNodeIndex] = useState<number | null>(
-    null,
-  );
+  const [selectedNodeIndex, setSelectedNodeIndex] = useState<number | null>(null);
 
   const onConnect = useCallback(
     (params: Connection) => setEdges((eds) => addEdge(params, eds)),
@@ -133,16 +126,16 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
       nds.map((node) =>
         node.id === selectedNodeId
           ? {
-            ...node,
-            data: {
-              ...node.data,
-              label: item.name,
-              name: item.name,
-              image: item.image,
-              availableId: item.id,
-              metadata: item?.metadata
-            },
-          }
+              ...node,
+              data: {
+                ...node.data,
+                label: item.name,
+                name: item.name,
+                image: item.image,
+                availableId: item.id,
+                metadata: item?.metadata,
+              },
+            }
           : node,
       ),
     );
@@ -158,11 +151,7 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
   };
 
   if (!zap) {
-    return (
-      <div className="h-screen flex items-center justify-center">
-        Zap not found
-      </div>
-    );
+    return <div className="h-screen flex items-center justify-center">Zap not found</div>;
   }
 
   const saveZap = async () => {
@@ -183,7 +172,7 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
         .filter((node) => node.data.availableId)
         .map((node) => ({
           availableActionId: node.data.availableId as string,
-          actionMetadata: node.data.metadata
+          actionMetadata: node.data.metadata,
         })),
     };
 
@@ -201,16 +190,9 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
   }
 
   return (
-    <div
-      style={{ width: "100vw", height: "100vh" }}
-      className="relative dark:text-black"
-    >
+    <div style={{ width: "100vw", height: "100vh" }} className="relative dark:text-black">
       <div className="absolute top-8 right-8 z-50 text-white">
-        <Button
-          variant={"purple"}
-          className="flex gap-2 items-center"
-          onClick={saveZap}
-        >
+        <Button variant={"purple"} className="flex gap-2 items-center" onClick={saveZap}>
           Save Changes {updateLoading && <Spinner />}
         </Button>
       </div>

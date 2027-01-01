@@ -33,25 +33,17 @@ export const ZapTable: React.FC = () => {
               <TableHead className="font-semibold">Name</TableHead>
               <TableHead className="font-semibold">ID</TableHead>
               <TableHead className="font-semibold">Webhook URL</TableHead>
-              <TableHead className="text-right font-semibold pr-6">
-                Go
-              </TableHead>
+              <TableHead className="text-right font-semibold pr-6">Go</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody className="">
             {zaps.map((z) => (
               <TableRow key={z.id} className="">
                 <TableCell className="font-medium flex gap-1">
-                  <img
-                    src={z.trigger.type.image}
-                    className="w-8 h-8 object-contain"
-                  />
+                  <img src={z.trigger.type.image} className="w-8 h-8 object-contain" />
                   {z.action.map((a) => (
                     <div key={a.id} className="flex gap-2 ">
-                      <img
-                        src={a.type.image}
-                        className="w-8 h-8 object-contain"
-                      />
+                      <img src={a.type.image} className="w-8 h-8 object-contain" />
                     </div>
                   ))}
                 </TableCell>
@@ -65,9 +57,7 @@ export const ZapTable: React.FC = () => {
                     <Button
                       size="sm"
                       onClick={() => {
-                        navigator.clipboard.writeText(
-                          `${HOOKS_URL}/catch/${user?.id}/${z.id}`,
-                        );
+                        navigator.clipboard.writeText(`${HOOKS_URL}/catch/${user?.id}/${z.id}`);
                         toast.success("Webhook URL copied");
                       }}
                     >

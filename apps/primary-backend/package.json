@@ -5,7 +5,11 @@
   "private": true,
   "scripts": {
     "dev": "bun --watch run index.ts",
-    "start": "bun run index.ts"
+    "start": "bun run index.ts",
+    "build": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
