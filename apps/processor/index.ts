@@ -13,6 +13,10 @@ async function main() {
   await producer.connect();
   while (1) {
     const pendingRows = await client.zapRunOutbox.findMany({ take: 10 });
+    if (pendingRows.length === 0) {
+      await new Promise((r) => setTimeout(r, 2000));
+      continue;
+    }
 
     await producer.send({
       topic: Topic.TOPIC_NAME,

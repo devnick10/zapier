@@ -1,7 +1,12 @@
-import { client } from "@repo/db";
+import { client, type Prisma } from "@repo/db";
 import { Kafka } from "kafkajs";
 import { Topic } from "@repo/events";
-import type { JsonObject } from "../../packages/db/generated/prisma/internal/prismaNamespace";
+import { sendMail } from "./actions/sendMail";
+
+interface MailActionMetadata extends Prisma.JsonObject {
+  to: string;
+  body: string;
+}
 
 const kafka = new Kafka({
   clientId: "outbox-proccesor",
@@ -22,31 +27,31 @@ async function main() {
   await consumer.run({
     autoCommit: false,
     eachMessage: async ({ partition, message }) => {
+      const commit = () =>
+        consumer.commitOffsets([
+          {
+            topic: Topic.TOPIC_NAME,
+            partition,
+            offset: (Number(message.offset) + 1).toString(),
+          },
+        ]);
+
       console.log({
         partition,
         offset: message.offset,
         value: message.value?.toString(),
       });
 
-      if (!message.value?.toString()) return;
+      if (!message.value?.toString()) return commit();
 
-      const parsedData = JSON.parse(message.value?.toString());
-
-      const zapRunId = parsedData.zapRunId;
-      const stage = parsedData.stage;
+      const { zapRunId, stage } = JSON.parse(message.value.toString());
 
       const zapRunDetails = await client.zapRun.findUnique({
-        where: {
-          id: zapRunId,
-        },
+        where: { id: zapRunId },
         include: {
           zap: {
             include: {
-              action: {
-                include: {
-                  type: true,
-                },
-              },
+              action: { include: { type: true } },
             },
           },
         },
@@ -54,55 +59,36 @@ async function main() {
 
       const currentAction = zapRunDetails?.zap.action.find((a) => a.sortingOrder === stage);
       if (!currentAction) {
-        console.error("Current action not found!, data: ", currentAction);
-        return;
+        console.error("Current action not found:", { zapRunId, stage });
+        return commit();
       }
 
       if (currentAction.type.name === "email") {
-        const to = (currentAction.metadata as JsonObject)?.to;
-        const body = (currentAction.metadata as JsonObject)?.body;
-        // sendMail({
-        //     to,
-        //     body
-        // })
-        console.log("sending mail ");
+        const to = (currentAction.metadata as MailActionMetadata)?.to;
+        const body = (currentAction.metadata as MailActionMetadata)?.body;
+        if (typeof to !== "string" || typeof body !== "string") return commit();
+        await sendMail({ to, body });
+        console.log("Mail sent to:", to);
       }
       if (currentAction.type.name === "solana") {
-        const to = (currentAction.metadata as JsonObject)?.to;
-        const amount = (currentAction.metadata as JsonObject)?.amount;
-        // sendSolana({
-        //     to,
-        //     amount
-        // })
+        const to = (currentAction.metadata as Prisma.JsonObject)?.to;
+        const amount = (currentAction.metadata as Prisma.JsonObject)?.amount;
+        if (typeof to !== "string" || typeof amount !== "string") return commit();
+        // sendSolana({ to, amount })
         console.log("sending Solana");
       }
 
-      // check is it last stage if yes then stop action execution;
-      const isLastStage = (zapRunDetails?.zap.action.length || 1) - 1;
-      if (isLastStage === stage) {
-        console.log("All action executed of zapRunId:", zapRunId);
-        return;
+      const lastStage = (zapRunDetails?.zap.action.length || 1) - 1;
+      if (lastStage === stage) {
+        console.log("All actions executed for zapRunId:", zapRunId);
+        return commit();
       }
 
-      // update the stage to + 1 and publish again .
-      producer.send({
+      await producer.send({
         topic: Topic.TOPIC_NAME,
-        messages: [
-          {
-            value: JSON.stringify({ zapRunId, stage: stage + 1 }),
-          },
-        ],
+        messages: [{ value: JSON.stringify({ zapRunId, stage: stage + 1 }) }],
       });
-
-      await new Promise((r) => setTimeout(r, 3000));
-
-      await consumer.commitOffsets([
-        {
-          topic: Topic.TOPIC_NAME,
-          partition,
-          offset: (parseInt(message.offset) + 1).toString(),
-        },
-      ]);
+      await commit();
     },
   });
 }
