@@ -2,13 +2,13 @@ import z from "zod";
 
 export const SignupSchema = z.object({
   name: z.string(),
-  email: z.string(),
-  password: z.string(),
+  email: z.email(),
+  password: z.string().min(8, "Password must be at least 8 characters long"),
 });
 
 export const SigninSchema = z.object({
-  email: z.string(),
-  password: z.string(),
+  email: z.email(),
+  password: z.string().min(8, "Password must be at least 8 characters long"),
 });
 
 export const ZapSchema = z.object({

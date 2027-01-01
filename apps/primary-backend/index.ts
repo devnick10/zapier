@@ -7,18 +7,19 @@ import { actionRouter } from "./routes/actions.route";
 import { triggerRouter } from "./routes/trigger.route";
 import { userRouter } from "./routes/user.route";
 import { zapRouter } from "./routes/zap.router";
+import { config } from "./lib/config";
 // import { globalErrorHandler } from "./middlewares/error.middleware";
 
 const app = express();
 
 app.use(express.json());
-if (process.env.NODE_ENV === "development") {
+if (config.NODE_ENV === "development") {
   app.use(morgan("dev"));
 }
 
 app.use(
   cors({
-    origin: "*",
+    origin: config.ACCESS_ORIGIN,
   }),
 );
 app.use(helmet());

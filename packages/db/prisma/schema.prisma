@@ -18,6 +18,7 @@ model User {
 model Zap {
   id        String   @id @default(uuid())
   triggerId String
+  webhookSecret String @default(dbgenerated("gen_random_uuid()"))
   trigger   Trigger?
   action    Action[]
   userId    String

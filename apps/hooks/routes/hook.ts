@@ -20,9 +20,15 @@ router.post("/hooks/catch/:userId/:zapId", async (req, res) => {
     return;
   }
 
-  const { zapId } = parsedParams.data;
-  const metadata = parsedBody.data;
+  const { userId, zapId } = parsedParams.data;
+  // verify webhook secret
+  const zap = await client.zap.findFirst({ where: { id: zapId, userId } });
+  if (!zap || req.headers["x-webhook-secret"] !== zap.webhookSecret) {
+    res.status(401).json({ message: "Unauthorized" });
+    return;
+  }
 
+  const metadata = parsedBody.data ?? {};
   await client.$transaction(async (txn) => {
     const zapRun = await txn.zapRun.create({
       data: {

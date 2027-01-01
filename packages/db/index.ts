@@ -8,3 +8,4 @@ const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
 export { prisma as client };
+export type { Prisma } from "./generated/prisma/client";
