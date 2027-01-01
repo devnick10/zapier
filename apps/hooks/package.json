@@ -5,7 +5,11 @@
   "private": true,
   "scripts": {
     "dev": "bun --hot run index.ts",
-    "start": "index.ts"
+    "start": "bun run index.ts",
+    "build": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@types/bun": "latest",
@@ -18,6 +22,6 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "zod": "^4.4.3",
-    "@repo/db":"workspace:*"
+    "@repo/db": "workspace:*"
   }
 }

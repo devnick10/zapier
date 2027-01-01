@@ -1,12 +1,7 @@
 "use client";
 
 import { ActionType, TriggerType } from "@/lib/types";
-import {
-  addEdge,
-  Connection,
-  useEdgesState,
-  useNodesState,
-} from "@xyflow/react";
+import { addEdge, Connection, useEdgesState, useNodesState } from "@xyflow/react";
 import { useCallback, useState } from "react";
 
 import { DEFAULT_IMAGE } from "@/lib/config";
@@ -39,12 +34,12 @@ const initialEdges: { id: string; source: string; target: string }[] = [];
 export default function Flow() {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
-  const [selectedNodeIndex, setSelectedNodeIndex] = useState<number | null>(
-    null,
-  );
+  const [selectedNodeIndex, setSelectedNodeIndex] = useState<number | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
 
-  const [trigger, setTrigger] = useState<{ id: string, metadata: Record<string, any> } | null>(null);
+  const [trigger, setTrigger] = useState<{ id: string; metadata: Record<string, any> } | null>(
+    null,
+  );
   const [actions, setActions] = useState<
     {
       availableActionId: string;
@@ -75,7 +70,7 @@ export default function Flow() {
           name: "",
           image: DEFAULT_IMAGE,
           availableId: "",
-          metadata: {}
+          metadata: {},
         },
       };
 
@@ -112,7 +107,7 @@ export default function Flow() {
     if (selectedNodeIndex === 1) {
       setTrigger({
         id: item.id,
-        metadata: item?.metadata || {}
+        metadata: item?.metadata || {},
       });
     } else {
       setActions((prev) => [
@@ -128,16 +123,16 @@ export default function Flow() {
       nds.map((node) =>
         node.id === selectedNodeId
           ? {
-            ...node,
-            data: {
-              ...node.data,
-              label: item.name,
-              name: item.name,
-              image: item.image,
-              availableId: item.id,
-              metadata: item?.metadata
-            },
-          }
+              ...node,
+              data: {
+                ...node.data,
+                label: item.name,
+                name: item.name,
+                image: item.image,
+                availableId: item.id,
+                metadata: item?.metadata,
+              },
+            }
           : node,
       ),
     );
@@ -150,14 +145,11 @@ export default function Flow() {
       addNode(selectedNode.id);
     }
 
-    setSelectedNodeIndex(null)
+    setSelectedNodeIndex(null);
   };
 
   return (
-    <div
-      style={{ width: "100vw", height: "100vh" }}
-      className="dark:text-black relative"
-    >
+    <div style={{ width: "100vw", height: "100vh" }} className="dark:text-black relative">
       <PublishButton
         actions={actions}
         triggerId={trigger?.id!}

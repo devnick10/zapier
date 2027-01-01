@@ -14,7 +14,6 @@ export type ActionPayload = {
   actionMetadata: Record<string, any>;
 };
 
-
 export interface OnSelecProps extends ActionType {
-  metadata?: Record<string, any>
+  metadata?: Record<string, any>;
 }

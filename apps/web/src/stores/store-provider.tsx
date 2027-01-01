@@ -7,9 +7,7 @@ import { type UserStore, createUserStore } from "@/stores/user-store";
 
 export type UserStoreApi = ReturnType<typeof createUserStore>;
 
-export const UserStoreContext = createContext<UserStoreApi | undefined>(
-  undefined,
-);
+export const UserStoreContext = createContext<UserStoreApi | undefined>(undefined);
 
 export interface StoreProviderProps {
   children: ReactNode;
@@ -17,11 +15,7 @@ export interface StoreProviderProps {
 
 export const StoreProvider = ({ children }: StoreProviderProps) => {
   const [store] = useState(() => createUserStore());
-  return (
-    <UserStoreContext.Provider value={store}>
-      {children}
-    </UserStoreContext.Provider>
-  );
+  return <UserStoreContext.Provider value={store}>{children}</UserStoreContext.Provider>;
 };
 
 export const useUserStore = <T,>(selector: (store: UserStore) => T): T => {

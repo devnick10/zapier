@@ -8,8 +8,8 @@ const Page: React.FC = () => {
       <div className="bg-neutral-200 dark:bg-neutral-700 w-1/2 flex flex-col gap-4 items-start   rounded-sm px-4 py-12">
         <h2 className="text-2xl">Automate across your teams</h2>
         <p>
-          Zapier Enterprise empowers everyone in your business to securely
-          automate their work in minutes, not months—no coding required.
+          Zapier Enterprise empowers everyone in your business to securely automate their work in
+          minutes, not months—no coding required.
         </p>
         <Button className="">Explore Zapier Enterprize</Button>
       </div>

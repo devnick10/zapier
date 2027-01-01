@@ -5,7 +5,11 @@
   "private": true,
   "scripts": {
     "dev": "bun --hot run index.ts",
-    "start": "index.ts"
+    "start": "bun run index.ts",
+    "build": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "kafkajs": "^2.2.4",
