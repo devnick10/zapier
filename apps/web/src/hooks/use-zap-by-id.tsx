@@ -13,6 +13,7 @@ interface ZapById {
       zapId: string;
       availableActionId: string;
       sortingOrder: number;
+      metadata?: Record<string, unknown>;
       type: {
         id: string;
         name: string;
@@ -24,6 +25,7 @@ interface ZapById {
     id: string;
     zapId: string;
     availableTriggerId: string;
+    metadata?: Record<string, unknown>;
     type: {
       id: string;
       name: string;
@@ -49,7 +51,7 @@ export const useZapById = (id: string) => {
       }
     }
     getZap();
-  }, []);
+  }, [id]);
 
   return { zap, loading };
 };

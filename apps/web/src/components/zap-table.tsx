@@ -40,10 +40,18 @@ export const ZapTable: React.FC = () => {
             {zaps.map((z) => (
               <TableRow key={z.id} className="">
                 <TableCell className="font-medium flex gap-1">
-                  <img src={z.trigger.type.image} className="w-8 h-8 object-contain" />
+                  <img
+                    src={z.trigger.type.image}
+                    alt={`${z.trigger.type.name}`}
+                    className="w-8 h-8 object-contain"
+                  />
                   {z.action.map((a) => (
                     <div key={a.id} className="flex gap-2 ">
-                      <img src={a.type.image} className="w-8 h-8 object-contain" />
+                      <img
+                        src={a.type.image}
+                        alt={`${a.type.name}`}
+                        className="w-8 h-8 object-contain"
+                      />
                     </div>
                   ))}
                 </TableCell>

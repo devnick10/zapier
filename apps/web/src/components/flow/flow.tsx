@@ -1,6 +1,5 @@
 "use client";
 
-import { ActionType, TriggerType } from "@/lib/types";
 import { addEdge, Connection, useEdgesState, useNodesState } from "@xyflow/react";
 import { useCallback, useState } from "react";
 
@@ -8,9 +7,9 @@ import { DEFAULT_IMAGE } from "@/lib/config";
 import "@xyflow/react/dist/style.css";
 import { ZapNodeSelector } from "../ZapNodeSelector";
 import { PublishButton } from "../publish-button";
+import { OnSelecProps } from "./types";
 import { ZapCanvas } from "./zap-canvas";
 import { ZapNodeType } from "./zap-node";
-import { OnSelecProps } from "./types";
 
 const initialNodes: ZapNodeType[] = [
   {

@@ -3,6 +3,7 @@ import { ZapNodeType } from "./zap-node";
 type CreateAcionNodePayload = {
   id: string;
   availableActionId: string;
+  metadata?: Record<string, any>;
   type: {
     id: string;
     name: string;
@@ -11,7 +12,7 @@ type CreateAcionNodePayload = {
 }[];
 
 export const createActionNode = (data: CreateAcionNodePayload): ZapNodeType[] =>
-  data.map(({ id, type, availableActionId }, i) => ({
+  data.map(({ id, type, availableActionId, metadata }, i) => ({
     id,
     type: "action",
     position: {
@@ -20,6 +21,8 @@ export const createActionNode = (data: CreateAcionNodePayload): ZapNodeType[] =>
     },
     data: {
       availableActionId,
+      availableId: availableActionId,
+      metadata,
       label: type.name,
       image: type.image,
       name: type.name,
@@ -32,6 +35,7 @@ export const createTriggerNode = (
   name: string,
   image: string,
   availableTriggerId: string,
+  metadata: Record<string, any> = {},
 ): ZapNodeType => ({
   id,
   type: "trigger",
@@ -41,6 +45,7 @@ export const createTriggerNode = (
   },
   data: {
     availableTriggerId,
+    metadata,
     label: name,
     image: image,
     name: name,

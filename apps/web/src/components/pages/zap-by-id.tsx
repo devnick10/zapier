@@ -46,12 +46,14 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
       zap.trigger.type.name,
       zap.trigger.type.image,
       zap.trigger.availableTriggerId,
+      zap.trigger.metadata,
     );
+    triggerNode.data.metadata = (zap.trigger as { metadata?: Record<string, any> }).metadata;
 
     const actionNodes = createActionNode(zap.action);
 
     setNodes([triggerNode, ...actionNodes]);
-  }, [zap]);
+  }, [zap, setNodes]);
 
   // Create Edges
   useEffect(() => {
@@ -66,7 +68,7 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
     }));
 
     setEdges(generatedEdges);
-  }, [zap]);
+  }, [zap, setEdges]);
 
   const addNode = useCallback(
     (parentId: string) => {
@@ -133,6 +135,7 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
                 name: item.name,
                 image: item.image,
                 availableId: item.id,
+                ...(node.type === "trigger" && { availableTriggerId: item.id }),
                 metadata: item?.metadata,
               },
             }
@@ -166,16 +169,15 @@ export const ZapById: React.FC<{ id: string }> = ({ id }) => {
       id,
       triggerId: zap.trigger.id,
       triggerMetadata: triggerNode.data.metadata,
-      availableTriggerId: triggerNode.data.availableTriggerId,
+      availableTriggerId: triggerNode.data.availableId || triggerNode.data.availableTriggerId,
       actions: nodes
         .slice(1)
         .filter((node) => node.data.availableId)
         .map((node) => ({
           availableActionId: node.data.availableId as string,
-          actionMetadata: node.data.metadata,
+          actionMetadata: node.data.metadata ?? {},
         })),
     };
-
     try {
       await updateZap(payload);
       toast.success("Zap updated successfully");
